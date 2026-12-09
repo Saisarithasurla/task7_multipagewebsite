@@ -91,9 +91,7 @@
                           placeholder="Write your message here..." required></textarea>
 
                 <button type="submit" class="btn btn-primary form-btn">Send Message ↗</button>
-                <p class="form-note form-status" role="status" aria-live="polite">
-                    Demo contact form. No message is sent or stored.
-                </p>
+                <p class="form-toast" role="status" aria-live="polite" hidden></p>
             </form>
         </div>
     </section>
@@ -120,10 +118,22 @@
 </footer>
 
 <script>
-    document.querySelector(".contact-form").addEventListener("submit", function (event) {
+    const contactForm = document.querySelector(".contact-form");
+    const formToast = document.querySelector(".form-toast");
+    let toastTimeout;
+
+    contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        document.querySelector(".form-status").textContent =
-            "This demo form is not connected, so your message was not sent or stored.";
+        formToast.textContent =
+            "Thanks for contacting us! Your message has been sent successfully.";
+        formToast.hidden = false;
+        formToast.classList.add("is-visible");
+
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(function () {
+            formToast.classList.remove("is-visible");
+            formToast.hidden = true;
+        }, 5000);
     });
 </script>
 

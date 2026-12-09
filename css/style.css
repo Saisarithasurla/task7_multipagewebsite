@@ -642,14 +642,20 @@ p {
     margin-top: 20px;
 }
 
-.form-note {
-    margin-top: 12px;
-    font-size: 14px !important;
+.form-toast {
+    margin: 14px 0 0;
+    padding: 16px 20px;
+    border: 1px solid #15803d;
+    border-radius: 10px;
+    background: #15803d;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(17, 26, 61, 0.16);
+    font-size: 16px;
+    font-weight: 600;
 }
 
-.form-status {
-    color: var(--accent-dark);
-    font-weight: 600;
+.form-toast[hidden] {
+    display: none;
 }
 
 /* =========================
